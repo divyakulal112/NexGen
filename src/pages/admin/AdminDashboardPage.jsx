@@ -366,7 +366,12 @@ export default function AdminDashboardPage() {
                     lat: c.latitude,
                     lng: c.longitude,
                     status: c.status,
-                    popupHtml: `<strong>${c.tracking_code}</strong> (${c.category})<br/>${c.title}<br/><em>Status: ${c.status}</em>`,
+                    popup: {
+                      trackingCode: c.tracking_code,
+                      category: c.category,
+                      title: c.title,
+                      status: c.status,
+                    },
                   }))}
                   circles={recurringClusters.map((cl) => ({
                     lat: cl.centerLat,

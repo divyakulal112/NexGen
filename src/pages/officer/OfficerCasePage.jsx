@@ -18,7 +18,7 @@ import PriorityBreakdown from '../../components/PriorityBreakdown.jsx';
 import StatusBadge from '../../components/StatusBadge.jsx';
 import { useAuth } from '../../hooks/useAuth.js';
 import { useCivicBundle } from '../../hooks/useCivicBundle.js';
-import { validateImageFile } from '../../lib/accountability.js';
+import { isValidCoordinate, validateImageFile } from '../../lib/accountability.js';
 import { OFFICER_NAV } from '../../lib/portalNav.js';
 import {
   acceptAssignment,
@@ -488,15 +488,17 @@ export default function OfficerCasePage() {
                 Site Location
               </div>
               <p className="mb-3 text-xs text-slate-600">{complaint.location_text}</p>
-              {complaint.latitude && complaint.longitude && (
+              {isValidCoordinate(complaint.latitude) && isValidCoordinate(complaint.longitude) && (
                 <LeafletMap
-                  center={[complaint.latitude, complaint.longitude]}
+                  center={[Number(complaint.latitude), Number(complaint.longitude)]}
                   markers={[
                     {
                       lat: complaint.latitude,
                       lng: complaint.longitude,
                       status: complaint.status,
-                      popupHtml: `<strong>${complaint.tracking_code}</strong>`,
+                      popup: {
+                        trackingCode: complaint.tracking_code,
+                      },
                     },
                   ]}
                   heightClass="h-56"
